@@ -69,7 +69,7 @@ struct s3 s3;
 
 void test3(void)
 {
-  char xx;
+  char xx[2];
 
   printf("sizeof(struct s3) = %d\n", szof(s3));
   printf("precomputed sizeof(struct s3) = %d\n", bszof(s3));
@@ -80,15 +80,18 @@ void test3(void)
   s3.z = 0x80000001U;
   s3.v = -456;
   s3.w = -1234567;
-  s3.p = &xx;
+  s3.p = xx;
+  s3.p[0] = 'a';
+  s3.p[1] = 'b';
   s3.t[0] = 111;
   s3.t[1] = 222;
   s3.t[2] = 333;
   s3.s[0] = 'o';
   s3.s[1] = 'k';
-  printf("s3 = {x = %u, y = %u, z = %u, v = %d, w = %d, p is %s, t = {%d,%d,%d}, s = {'%c','%c'}}\n\n",
+  printf("s3 = {x = %u, y = %u, z = %u, v = %d, w = %d, p is %s {'%c', '%c'}, t = {%d,%d,%d}, s = {'%c','%c'}}\n\n",
          s3.x, s3.y, s3.z, s3.v, s3.w,
-         (s3.p == &xx ? "ok" : "BAD"),
+         (s3.p == xx ? "ok" : "BAD"),
+         s3.p[0], s3.p[1],
          s3.t[0], s3.t[1], s3.t[2],
          s3.s[0], s3.s[1]);
 }
