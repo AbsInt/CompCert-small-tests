@@ -73,6 +73,11 @@ wchar_t x27[] = L"abc";
 wchar_t x28[2] = L"abc";
 wchar_t x29[10] = L"abc";
 
+/* String literal + brace elision */
+
+struct token { char name[8]; int val; };
+struct token x30[] = { "foo", 1, "bar", 2 };
+
 static void print_chars(char * s, int sz)
 {
   int i;
@@ -163,6 +168,11 @@ int main()
   printf("x29[%d] = { ", (int) (sizeof(x29) / sizeof(wchar_t)));
   print_wchars(x29, sizeof(x29) / sizeof(wchar_t));
   printf("}\n");
+  printf("x30[%d] = { ", (int) (sizeof(x30) / sizeof(struct token)));
+  printf("{ \"%s\", %d }, { \"%s\", \"%d\" } ",
+         x30[0].name, x30[0].val, x30[1].name, x30[1].val);
+  printf("}\n");
+
   return 0;
 }
 
